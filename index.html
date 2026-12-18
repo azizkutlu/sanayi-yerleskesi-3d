@@ -132,7 +132,7 @@ const tl=new THREE.TextureLoader();
 function setPano(i){pn.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==i));
  const on=i>=0;document.getElementById('views').style.display=on?'none':'';document.getElementById('tl').style.display=on?'none':'';lab.style.display=on||!showL?'none':'';
  document.getElementById('help').textContent=on?'Sürükle: etrafa bak • Tekerlek / sıkıştır: yakınlaştır':'Sürükle: döndür • Sağ tık / iki parmak: kaydır • Tekerlek / sıkıştır: yakınlaştır';
- ctl.enabled=!on;pano=on?i:null;if(on){pct0();tl.load(`pano/${PANOS[i][1]}.jpg`,t=>{t.colorSpace=THREE.SRGBColorSpace;sph.material.map=t;sph.material.needsUpdate=true;pdone()})}}
+ ctl.enabled=!on;pano=on?i:null;if(on){pct0();{const ok=t=>{t.colorSpace=THREE.SRGBColorSpace;sph.material.map=t;sph.material.needsUpdate=true;pdone()};tl.load(CDN+`pano/${PANOS[i][1]}.jpg`,ok,undefined,()=>tl.load(`pano/${PANOS[i][1]}.jpg`,ok))}}}
 const pl=document.createElement('div');pl.id='pl';pl.textContent='Panorama yükleniyor…';document.body.appendChild(pl);
 const pct0=()=>pl.style.display='block',pdone=()=>pl.style.display='none';pdone();
 pn.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPano(+b.dataset.p)});
@@ -144,13 +144,15 @@ cv.addEventListener('wheel',e=>{if(pano!==null){pcam.fov=Math.max(30,Math.min(95
 // model
 const dl=new DRACOLoader().setDecoderPath('draco/');
 const gl=new GLTFLoader().setDRACOLoader(dl);
+const CDN='https://cdn.jsdelivr.net/gh/azizkutlu/sanayi-yerleskesi-3d@main/';
 const bar=document.querySelector('#bar div'),pct=document.getElementById('pct');
-gl.load('yerleske.glb',g=>{
+const onOK=g=>{
   g.scene.traverse(o=>{if(o.isMesh){o.castShadow=!/Terrain/.test(o.name);o.receiveShadow=true;const ms=Array.isArray(o.material)?o.material:[o.material];
     for(const m of ms){if(/glass|curtain|cam/i.test(m.name)){m.metalness=.6;m.roughness=.12}if(m.map)m.map.anisotropy=8}}});
-  S.add(g.scene);document.getElementById('load').remove()},
- e=>{const mb=(e.loaded/1048576).toFixed(1);pct.textContent=e.total?`${mb} / ${(e.total/1048576).toFixed(1)} MB`:`${mb} MB`;if(e.total)bar.style.width=(100*e.loaded/e.total)+'%'},
- err=>{pct.textContent='Model yüklenemedi: '+(err&&err.message||err)});
+  S.add(g.scene);document.getElementById('load').remove()};
+const onP=e=>{const mb=(e.loaded/1048576).toFixed(1);pct.textContent=e.total?`${mb} / ${(e.total/1048576).toFixed(1)} MB`:`${mb} MB`;if(e.total)bar.style.width=(100*e.loaded/e.total)+'%'};
+const onE=err=>{pct.textContent='Model yüklenemedi: '+(err&&err.message||err)};
+gl.load(CDN+'yerleske.glb',onOK,onP,()=>gl.load('yerleske.glb',onOK,onP,onE));
 
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
 function loop(now){requestAnimationFrame(loop);
