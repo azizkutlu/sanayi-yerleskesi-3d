@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanayi Yerleşkesi 3D Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bar:#16191c;--ink:#f2f4f5;--mute:#9aa3ab;--acc:#e8251a;--steel:#d5dbe0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#16191c;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none}
+header{position:fixed;left:0;right:0;top:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px;background:linear-gradient(#16191cee,#16191c00);pointer-events:none}
+header>*{pointer-events:auto}
+h1{font:700 clamp(18px,2.4vw,26px)/1.1 'Inter Tight',sans-serif;margin:0}
+h1 small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-top:4px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+button{font:500 14px Inter,sans-serif;color:var(--ink);background:#262b30;border:1px solid #3a4046;border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer}
+button:hover{background:#30363c}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--steel);color:#111;border-color:var(--steel)}
+#lab{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.l{position:absolute;left:0;top:0;white-space:nowrap;font:600 12.5px 'Inter Tight',sans-serif;color:#fff;background:#16191ccc;border-left:3px solid var(--c,#e8251a);padding:3px 8px;border-radius:3px}
+.l:after{content:'';position:absolute;left:50%;top:100%;width:1px;height:14px;background:#fffa}
+.l.z{font-size:15px;padding:5px 11px;background:#16191ce6}
+#panos{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}#panos button{min-height:36px;font-size:13px}
+#pl{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#16191ce6;padding:10px 16px;border-radius:8px;display:none}
+#help{position:fixed;left:16px;bottom:14px;color:var(--mute);font-size:13px;background:#16191cbb;padding:6px 10px;border-radius:6px}
+#leg{position:fixed;right:16px;bottom:14px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:flex-end;font-size:13px;background:#16191cbb;padding:6px 10px;border-radius:6px;max-width:70vw}
+#leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:#16191c}
+#load b{font:700 22px 'Inter Tight',sans-serif}
+#bar{width:min(320px,70vw);height:6px;background:#2a2f34;border-radius:3px;overflow:hidden}#bar div{height:100%;width:0;background:var(--acc)}
+#pct{color:var(--mute);font-size:13px}
+@media(max-width:700px){.l.z{font-size:15px;padding:5px 11px;background:#16191ce6}
+#help{display:none}#leg{left:16px;right:16px;max-width:none;justify-content:flex-start}nav{margin-left:0}}
+#ant{position:fixed;right:16px;bottom:58px;width:240px;background:#fff;color:#111;border:2px solid #111;font:12px Arial,sans-serif;box-shadow:0 4px 18px #0006}
+#ant .cc{font:700 13px 'Courier New',monospace;text-align:center;border-bottom:1.5px solid #111;padding:3px 0}
+#ant img{display:block;width:100%;height:auto;padding:8px 10px 6px;border-bottom:1.5px solid #111}
+#ant table{width:100%;border-collapse:collapse}#ant th,#ant td{border-top:1px solid #111;padding:3px 7px;text-align:left;vertical-align:top}
+#ant th{font:700 10px 'Courier New',monospace;width:44%;border-right:1px solid #111}#ant td{font-weight:600}
+#ant tr:first-child th,#ant tr:first-child td{border-top:0}
+@media(max-width:700px){#ant{width:190px;top:auto;bottom:auto;top:200px;font-size:10px}#ant th{font-size:9px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="lab"></div>
+<header>
+  <h1>Sanayi Yerleşkesi<small>Eğil / Kalkan, Diyarbakır • interaktif 3D model</small></h1>
+  <nav id="views"></nav>
+  <button id="tl" aria-pressed="true">Etiketler</button>
+  <nav id="panos" aria-label="360° panoramalar"></nav>
+</header>
+<div id="help">Sürükle: döndür • Sağ tık / iki parmak: kaydır • Tekerlek / sıkıştır: yakınlaştır</div>
+<div id="leg"></div>
+<aside id="ant" aria-label="Antet"><div class="cc">COMPANY CONFIDENTIAL</div><img src="firma_logo.png" alt="Baz Metallurgy &amp; Engineering">
+<table><tr><th>PROJECT</th><td>Sanayi Yerleşkesi</td></tr><tr><th>DESCRIPTION</th><td>3D model • 360° panorama</td></tr>
+<tr><th>DRAWN BY</th><td>Aziz KUTLU</td></tr><tr><th>DRAWN DATE</th><td>18.12.2026</td></tr><tr><th>REVISION</th><td>03</td></tr></table></aside>
+<div id="load"><b>Model yükleniyor</b><div id="bar"><div></div></div><div id="pct">0 MB</div></div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+{
+const ZC={silikon:['#c49a6c','Metalik silisyum'],bat30:['#f0aa5a','Batarya I'],bat80:['#e6874a','Batarya II'],arge:['#6ea0e1','Okul / Ar-Ge'],giris:['#e1cd5f','Giriş'],ortak:['#82be82','Enerji & altyapı']};
+// Blender (x doğu, y kuzey, z yukarı) → three (x, z, -y)
+const V=(x,y,z)=>new THREE.Vector3(x,z,-y);
+const VIEWS=[
+ ['Genel',V(-640,-760,360),V(-10,40,0)],
+ ['Silisyum',V(108,-497,70),V(78,-275,14)],
+ ['Batarya I',V(-345,-30,78),V(-120,135,8)],
+ ['Batarya II',V(250,-150,85),V(20,70,8)],
+ ['Ar-Ge',V(-345,385,48),V(-195,500,10)],
+ ['Giriş',V(-300,205,32),V(-160,255,6)],
+ ['Kuşbakışı',V(0,140,1500),V(0,141,0)]];
+
+const cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.AgXToneMapping;R.toneMappingExposure=1.15;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();
+const sky=new THREE.Color('#b9cde0');S.background=sky;S.fog=new THREE.Fog(sky,2500,9000);
+const cam=new THREE.PerspectiveCamera(38,1,1,12000);
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.minDistance=15;ctl.maxDistance=3000;ctl.maxPolarAngle=Math.PI*0.49;ctl.screenSpacePanning=false;
+S.add(new THREE.HemisphereLight('#dfe9f5','#6b6250',1.4));
+const sun=new THREE.DirectionalLight('#fff1dd',3.0);sun.position.copy(V(-500,-700,650));sun.target.position.copy(V(-20,80,0));
+sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);const sc=sun.shadow.camera;sc.left=-750;sc.right=750;sc.top=750;sc.bottom=-750;sc.near=10;sc.far=2500;sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.6;
+S.add(sun,sun.target);
+
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();try{pcam.aspect=w/h;pcam.updateProjectionMatrix()}catch(e){}}
+addEventListener('resize',size);size();
+
+// görünümler
+const nav=document.getElementById('views');let anim=null;
+nav.innerHTML=VIEWS.map((v,i)=>`<button data-i="${i}">${v[0]}</button>`).join('');
+function go(i,instant){const [,p,t]=VIEWS[i];
+ nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+ if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){cam.position.copy(p);ctl.target.copy(t);return}
+ anim={p0:cam.position.clone(),t0:ctl.target.clone(),p,t,s:performance.now()}}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+ctl.addEventListener('start',()=>{anim=null});
+go(0,true);
+
+// lejant
+document.getElementById('leg').innerHTML=Object.values(ZC).map(([c,n])=>`<span><i style="background:${c}"></i>${n}</span>`).join('');
+
+// etiketler
+const lab=document.getElementById('lab');let L=[];let showL=true;
+document.getElementById('tl').addEventListener('click',e=>{showL=!showL;e.currentTarget.setAttribute('aria-pressed',showL);lab.style.display=showL?'':'none'});
+const mk=(o,big)=>{const d=document.createElement('div');d.className='l'+(big?' z':'');d.textContent=o.n;d.style.setProperty('--c',(ZC[o.z]||['#e8251a'])[0]);lab.appendChild(d);return{d,p:V(o.x,o.y,o.h+6),big}};
+fetch('etiketler.json').then(r=>r.json()).then(a=>{L=[...a.zones.map(o=>mk(o,1)),...a.b.map(o=>mk(o,0))]}).catch(()=>{});
+const tmp=new THREE.Vector3();
+function labels(){if(!showL)return;const w=innerWidth,h=innerHeight;
+ for(const o of L){const dc=cam.position.distanceTo(o.p);tmp.copy(o.p).project(cam);
+  const near=o.big?dc>520:dc<430;const vis=near&&tmp.z<1&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05;
+  o.d.style.display=vis?'':'none';if(vis)o.d.style.transform=`translate(${(tmp.x+1)/2*w}px,${(1-tmp.y)/2*h}px) translate(-50%,-100%) translateY(-14px)`}}
+
+// 360° panoramalar: ters küre, kamera merkezde
+const PANOS=[['Giriş meydanı','giris_meydani'],['Batarya avlusu','batarya_avlusu'],['Silisyum ocakları','silisyum_ocaklari'],['Ar-Ge kampüsü','argekampus'],['Köprü üstü','kopru_ustu'],['Yerleşke merkezi','yerleske_merkezi']];
+const pn=document.getElementById('panos');
+pn.innerHTML='<button data-p="-1" aria-pressed="true">3D model</button>'+PANOS.map((p,i)=>`<button data-p="${i}">360° ${p[0]}</button>`).join('');
+const PS=new THREE.Scene(),pcam=new THREE.PerspectiveCamera(70,1,.1,100);let pano=null,lon=0,lat=0;
+size();
+const sph=new THREE.Mesh(new THREE.SphereGeometry(50,96,64),new THREE.MeshBasicMaterial({side:THREE.BackSide}));PS.add(sph);
+const tl=new THREE.TextureLoader();
+function setPano(i){pn.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==i));
+ const on=i>=0;document.getElementById('views').style.display=on?'none':'';document.getElementById('tl').style.display=on?'none':'';lab.style.display=on||!showL?'none':'';
+ document.getElementById('help').textContent=on?'Sürükle: etrafa bak • Tekerlek / sıkıştır: yakınlaştır':'Sürükle: döndür • Sağ tık / iki parmak: kaydır • Tekerlek / sıkıştır: yakınlaştır';
+ ctl.enabled=!on;pano=on?i:null;if(on){pct0();tl.load(`pano/${PANOS[i][1]}.jpg`,t=>{t.colorSpace=THREE.SRGBColorSpace;sph.material.map=t;sph.material.needsUpdate=true;pdone()})}}
+const pl=document.createElement('div');pl.id='pl';pl.textContent='Panorama yükleniyor…';document.body.appendChild(pl);
+const pct0=()=>pl.style.display='block',pdone=()=>pl.style.display='none';pdone();
+pn.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPano(+b.dataset.p)});
+let drag=null;cv.addEventListener('pointerdown',e=>{if(pano!==null){drag=[e.clientX,e.clientY,lon,lat];cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointermove',e=>{if(drag){const k=pcam.fov/innerHeight;lon=drag[2]-(e.clientX-drag[0])*k;lat=Math.max(-85,Math.min(85,drag[3]+(e.clientY-drag[1])*k))}});
+cv.addEventListener('pointerup',()=>drag=null);
+cv.addEventListener('wheel',e=>{if(pano!==null){pcam.fov=Math.max(30,Math.min(95,pcam.fov+e.deltaY*.04));pcam.updateProjectionMatrix()}},{passive:true});
+
+// model
+const dl=new DRACOLoader().setDecoderPath('draco/');
+const gl=new GLTFLoader().setDRACOLoader(dl);
+const bar=document.querySelector('#bar div'),pct=document.getElementById('pct');
+gl.load('yerleske.glb',g=>{
+  g.scene.traverse(o=>{if(o.isMesh){o.castShadow=!/Terrain/.test(o.name);o.receiveShadow=true;const ms=Array.isArray(o.material)?o.material:[o.material];
+    for(const m of ms){if(/glass|curtain|cam/i.test(m.name)){m.metalness=.6;m.roughness=.12}if(m.map)m.map.anisotropy=8}}});
+  S.add(g.scene);document.getElementById('load').remove()},
+ e=>{const mb=(e.loaded/1048576).toFixed(1);pct.textContent=e.total?`${mb} / ${(e.total/1048576).toFixed(1)} MB`:`${mb} MB`;if(e.total)bar.style.width=(100*e.loaded/e.total)+'%'},
+ err=>{pct.textContent='Model yüklenemedi: '+(err&&err.message||err)});
+
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+function loop(now){requestAnimationFrame(loop);
+ if(anim){const k=Math.min(1,(now-anim.s)/1800),e=ease(k);cam.position.lerpVectors(anim.p0,anim.p,e);ctl.target.lerpVectors(anim.t0,anim.t,e);if(k>=1)anim=null}
+ if(pano!==null){const p=THREE.MathUtils.degToRad(90-lat),t=THREE.MathUtils.degToRad(lon);pcam.lookAt(Math.sin(p)*Math.cos(t),Math.cos(p),Math.sin(p)*Math.sin(t));R.toneMapping=THREE.NoToneMapping;R.render(PS,pcam);return}
+ R.toneMapping=THREE.AgXToneMapping;ctl.update();R.render(S,cam);labels()}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
