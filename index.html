@@ -144,7 +144,7 @@ cv.addEventListener('wheel',e=>{if(pano!==null){pcam.fov=Math.max(30,Math.min(95
 // model
 const dl=new DRACOLoader().setDecoderPath('draco/');
 const gl=new GLTFLoader().setDRACOLoader(dl);
-const CDN='https://cdn.jsdelivr.net/gh/azizkutlu/sanayi-yerleskesi-3d@main/';
+const CDN='https://cdn.jsdelivr.net/gh/azizkutlu/sanayi-yerleskesi-3d@396597faae08b741bcd72837936076b2b5d47af2/';
 const bar=document.querySelector('#bar div'),pct=document.getElementById('pct');
 const onOK=g=>{
   g.scene.traverse(o=>{if(o.isMesh){o.castShadow=!/Terrain/.test(o.name);o.receiveShadow=true;const ms=Array.isArray(o.material)?o.material:[o.material];
